@@ -185,5 +185,65 @@ fetch('https://er-api.com')
     }
   }).catch(()=>{});
 </script>
+  <!-- ÇİFT DİLLİ PROGRAM EKRAN GÖRÜNTÜLERİ GALERİSİ -->
+<div id="app-gallery" style="max-width: 1140px; margin: 50px auto; padding: 0 20px; text-align: center;">
+  <h2 id="gal-title" style="color: #ffffff; font-size: 28px; margin-bottom: 10px;">Program Arayüzünden Kareler</h2>
+  <p id="gal-sub" style="color: #94a3b8; font-size: 15px; margin-bottom: 30px;">Tüm verileriniz kendi bilgisayarınızda işlenir · Büyütmek için görsellere tıklayın</p>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+    
+    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 12px;">
+      <img id="gal-img1" src="ekran1_tr.png" alt="Global Stock Analysis" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
+      <p id="gal-cap1" style="color: #e2e8f0; font-size: 14px; font-weight: 600; margin-top: 12px;">Global Hisse & 5 Yıllık YZ Analizi</p>
+    </div>
+
+    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 12px;">
+      <img id="gal-img2" src="ekran2_tr.png" alt="AI Finance Robot" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
+      <p id="gal-cap2" style="color: #e2e8f0; font-size: 14px; font-weight: 600; margin-top: 12px;">Finans Robotu & Portföy Optimizasyonu</p>
+    </div>
+
+    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 12px;">
+      <img id="gal-img3" src="ekran3_tr.png" alt="Portfolio Overview" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
+      <p id="gal-cap3" style="color: #e2e8f0; font-size: 14px; font-weight: 600; margin-top: 12px;">Özet Analiz & Varlık Dağılımı</p>
+    </div>
+
+    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 12px;">
+      <img id="gal-img4" src="ekran4_tr.png" alt="Inflation Shield" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
+      <p id="gal-cap4" style="color: #e2e8f0; font-size: 14px; font-weight: 600; margin-top: 12px;">Enflasyon & Reel Getiri Kalkanı</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Sayfa dili İngilizceye geçerse galeriyi otomatik İngilizce yapar
+  setInterval(function() {
+    var isEn = document.body.innerText.includes("Manage Your Portfolio");
+    if (isEn) {
+      document.getElementById("gal-title").innerText = "Inside Finans360 Pro";
+      document.getElementById("gal-sub").innerText = "100% Local Data Privacy · Click any screenshot to enlarge";
+      document.getElementById("gal-img1").src = "ekran1_en.png";
+      document.getElementById("gal-cap1").innerText = "Global Stocks & 5-Year AI Analysis";
+      document.getElementById("gal-img2").src = "ekran2_en.png";
+      document.getElementById("gal-cap2").innerText = "AI Finance Robot & Portfolio Optimization";
+      document.getElementById("gal-img3").src = "ekran3_en.png";
+      document.getElementById("gal-cap3").innerText = "Summary Analytics & Asset Allocation";
+      document.getElementById("gal-img4").src = "ekran4_en.png";
+      document.getElementById("gal-cap4").innerText = "Inflation & Real Return Shield";
+    } else {
+      document.getElementById("gal-title").innerText = "Program Arayüzünden Kareler";
+      document.getElementById("gal-sub").innerText = "Tüm verileriniz kendi bilgisayarınızda işlenir · Büyütmek için görsellere tıklayın";
+      document.getElementById("gal-img1").src = "ekran1_tr.png";
+      document.getElementById("gal-cap1").innerText = "Global Hisse & 5 Yıllık YZ Analizi";
+      document.getElementById("gal-img2").src = "ekran2_tr.png";
+      document.getElementById("gal-cap2").innerText = "Finans Robotu & Portföy Optimizasyonu";
+      document.getElementById("gal-img3").src = "ekran3_tr.png";
+      document.getElementById("gal-cap3").innerText = "Özet Analiz & Varlık Dağılımı";
+      document.getElementById("gal-img4").src = "ekran4_tr.png";
+      document.getElementById("gal-cap4").innerText = "Enflasyon & Reel Getiri Kalkanı";
+    }
+  }, 500);
+</script>
+
 </body>
 </html>
