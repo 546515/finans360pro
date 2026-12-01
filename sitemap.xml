@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://546515.github.io/finans360pro/</loc>
   </url>
   <url>
-    <loc>https://github.iopricing.html</loc>
+    <loc>https://546515.github.io/finans360pro/pricing.html</loc>
   </url>
   <url>
-    <loc>https://github.ioterms.html</loc>
+    <loc>https://546515.github.io/finans360pro/terms.html</loc>
   </url>
   <url>
-    <loc>https://github.ioprivacy.html</loc>
+    <loc>https://546515.github.io/finans360pro/privacy.html</loc>
   </url>
   <url>
-    <loc>https://github.iorefund.html</loc>
+    <loc>https://546515.github.io/finans360pro/refund.html</loc>
   </url>
 </urlset>
