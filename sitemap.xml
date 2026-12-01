@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https://github.io</loc>
   </url>
   <url>
-    <loc>https://netlify.apppricing</loc>
+    <loc>https://github.iopricing.html</loc>
   </url>
   <url>
-    <loc>https://netlify.appterms</loc>
+    <loc>https://github.ioterms.html</loc>
   </url>
   <url>
-    <loc>https://netlify.appprivacy</loc>
+    <loc>https://github.ioprivacy.html</loc>
   </url>
   <url>
-    <loc>https://netlify.apprefund</loc>
+    <loc>https://github.iorefund.html</loc>
   </url>
 </urlset>
