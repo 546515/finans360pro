@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://sitemaps.org">
   <url>
-    <loc>https://546515.github.io/finans360pro/</loc>
+    <loc>https://netlify.app</loc>
   </url>
   <url>
-    <loc>https://546515.github.io/finans360pro/pricing.html</loc>
+    <loc>https://netlify.apppricing</loc>
   </url>
   <url>
-    <loc>https://546515.github.io/finans360pro/terms.html</loc>
+    <loc>https://netlify.appterms</loc>
   </url>
   <url>
-    <loc>https://546515.github.io/finans360pro/privacy.html</loc>
+    <loc>https://netlify.appprivacy</loc>
   </url>
   <url>
-    <loc>https://546515.github.io/finans360pro/refund.html</loc>
+    <loc>https://netlify.apprefund</loc>
   </url>
 </urlset>

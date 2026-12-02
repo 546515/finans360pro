@@ -1,247 +1,70 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finans360 Pro — Kişisel Finans, Enflasyon Kalkanı & Yapay Zeka Borsa Analizi</title>
-<meta name="description" content="Finans360 Pro: BIST ve global hisselerde 5 yıllık yapay zeka trend analizi, enflasyon reel getiri kalkanı, altın/döviz/kripto portföy takibi. 14 dil desteği, Windows için 15 gün ücretsiz deneyin.">
-<meta name="keywords" content="Finans360 Pro, kişisel finans programı, enflasyon hesaplama, reel getiri hesaplayıcı, BIST yapay zeka hisse analizi, portföy takip programı, personal finance software, inflation adjusted return calculator">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://netlify.app">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Finans360 Pro — AI Personal Finance & Inflation Shield Terminal">
-<meta property="og:description" content="Portföyünüzü, enflasyon kaybınızı ve küresel piyasaları tek ekranda yönetin. 15 gün ücretsiz Windows deneme sürümünü indirin.">
-<meta property="og:url" content="https://netlify.app">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Finans360 Pro","operatingSystem":"Windows 10, Windows 11","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"15-Day Free Trial"}}</script>
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finans360 Pro — Personal Finance, Portfolio Tracking &amp; Inflation Calculator Software</title>
+<meta name="description" content="Finans360 Pro is a Windows desktop personal finance utility for portfolio record-keeping, inflation purchasing-power math, multi-asset budget calculations, and PDF/Excel reporting in 14 languages. Strictly a calculation tool; provides no financial advice.">
 <style>
-:root{--bg:#080e1a;--card:#101a2e;--bd:#1e2d4a;--gold:#f1c40f;--grn:#2ecc71;--txt:#eef2f7;--mut:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);line-height:1.6}a{text-decoration:none}
-.nav{max-width:1140px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd)}
-.brand{font-size:1.3rem;font-weight:800;color:var(--gold)}
-.lbtn{background:var(--card);color:var(--txt);border:1px solid var(--bd);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
-.hero{max-width:980px;margin:55px auto 40px;padding:0 24px;text-align:center}
-.badge{display:inline-block;background:rgba(241,196,15,.12);color:var(--gold);border:1px solid rgba(241,196,15,.35);padding:6px 15px;border-radius:99px;font-size:.85rem;font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.18;font-weight:800;margin-bottom:16px}
-.sub{max-width:720px;margin:0 auto 26px;color:var(--mut);font-size:1.05rem}
-.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.bp{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#06130b;font-weight:800;padding:14px 28px;border-radius:12px;font-size:1rem;cursor:pointer;border:none;display:inline-block}
-.bg{background:linear-gradient(135deg,#f39c12,#f1c40f);color:#120d02;font-weight:800;padding:14px 28px;border-radius:12px;font-size:1rem;cursor:pointer;border:none;display:inline-block}
-.sec{max-width:1140px;margin:50px auto;padding:0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:24px}
-.card h3{color:var(--gold);margin-bottom:8px;font-size:1.1rem}.card p{color:var(--mut);font-size:.94rem}
-.price{font-size:1.95rem;font-weight:800;margin:12px 0}.plist{list-style:none;margin:14px 0 22px}.plist li{padding:5px 0;color:#cbd5e1;font-size:.93rem}
-.disc{max-width:1140px;margin:30px auto 16px;padding:20px;background:#0c1426;border:1px solid var(--bd);border-radius:12px;color:var(--mut);font-size:.83rem;line-height:1.7}
-footer{text-align:center;padding:20px;color:var(--mut);font-size:.84rem;border-top:1px solid var(--bd);margin-top:20px}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(4,8,18,.82);z-index:999;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:460px;width:100%;padding:28px;position:relative;text-align:center}
-.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--mut);font-size:1.4rem;cursor:pointer}
-</style>
-</head>
-<body>
-<nav class="nav">
-  <div class="brand">💎 FINANS360 PRO</div>
-  <button class="lbtn" onclick="toggleLang()" id="langBtn">🇬🇧 English</button>
-</nav>
-
-<section class="hero">
-  <div class="badge" data-tr="🌍 14 Dil · Canlı Küresel Piyasalar · Yapay Zeka Destekli" data-en="🌍 14 Languages · Live Global Markets · AI-Powered">🌍 14 Dil · Canlı Küresel Piyasalar · Yapay Zeka Destekli</div>
-  <h1 data-tr="Portföyünüzü, Enflasyon Kaybınızı ve Piyasaları Tek Ekranda Yönetin" data-en="Master Your Portfolio, Inflation Shield & Global Markets in One Terminal">Portföyünüzü, Enflasyon Kaybınızı ve Piyasaları Tek Ekranda Yönetin</h1>
-  <p class="sub" data-tr="BIST ve global borsalar, altın, gümüş, döviz, kripto varlıklar ve 5 yıllık yapay zeka trend analizleri — verileriniz %100 bilgisayarınızda güvende." data-en="BIST & global equities, gold, silver, FX, crypto assets, and 5-year AI trend diagnostics — 100% locally encrypted on your Windows PC.">BIST ve global borsalar, altın, gümüş, döviz, kripto varlıklar ve 5 yıllık yapay zeka trend analizleri — verileriniz %100 bilgisayarınızda güvende.</p>
-  <div class="row">
-    <a class="bp" href="https://github.com/546515/finans360pro-release/releases/download/v2.0.0/Finans360Pro_Setup_v2.0.0.exe" data-tr="⬇️ 15 Gün Ücretsiz İndir (DEMO)" data-en="⬇️ Download 15-Day Free Trial (DEMO)">⬇️ 15 Gün Ücretsiz İndir (DEMO)</a>
-    <a class="bg" href="#pricing" data-tr="👑 Tam Sürüm (PRO) Paketleri" data-en="👑 Full Version (PRO) Plans">👑 Tam Sürüm (PRO) Paketleri</a>
-  </div>
+:root{--bg:#0b111e;--card:#131c2e;--border:#23314d;--text:#f1f5f9;--muted:#94a3b8;--green:#10b981;--blue:#3b82f6;--gold:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);padding:14px 0;background:#0b111e}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:1.25rem;font-weight:800;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem}
+.lang-btn{background:var(--card);color:#fff;border:1px solid var(--border);padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.hero{padding:54px 0 32px;text-align:center}
+h1{font-size:2.1rem;margin-bottom:14px}.sub{max-width:740px;margin:0 auto 24px;color:var(--muted)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.btn-dl{background:var(--green);color:#042f2e;font-weight:800;padding:13px 24px;border-radius:10px;text-decoration:none}
+.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border);font-weight:700;padding:13px 22px;border-radius:10px;text-decoration:none}
+.disclaimer{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde68a;padding:14px;border-radius:10px;font-size:.88rem;max-width:860px;margin:0 auto;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:34px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card h3{margin-bottom:8px;font-size:1.05rem}.card p{color:var(--muted);font-size:.92rem}
+.price{font-size:1.9rem;font-weight:800;margin:8px 0}
+ul.feat{list-style:none;margin:12px 0 18px;color:var(--muted);font-size:.9rem}ul.feat li{margin-bottom:6px}
+footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted);margin:0 8px;text-decoration:none}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="/">Finans<span>360</span> Pro</a>
+<div class="nav-links"><a href="#features">Features</a><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a>
+<button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button></div></div></header>
+<main class="wrap"><section class="hero">
+<h1 data-tr="Portföy Kayıtlarınızı, Enflasyon Hesaplamalarınızı ve Bütçe Raporlarınızı Tek Ekranda Yönetin" data-en="Track Your Personal Portfolio Records, Inflation Math, and Budget Reports in One Desktop Utility">Portföy Kayıtlarınızı, Enflasyon Hesaplamalarınızı ve Bütçe Raporlarınızı Tek Ekranda Yönetin</h1>
+<p class="sub" data-tr="Finans360 Pro; varlık kayıtlarınızı düzenlemenize, enflasyon karşısındaki satın alma gücü değişimini hesaplamanıza ve tek tıkla PDF/Excel raporu oluşturmanıza yardımcı olan masaüstü hesaplama yazılımıdır." data-en="Finans360 Pro is a desktop personal finance utility to organize your asset records, calculate purchasing-power changes against inflation, and export one-click PDF/Excel reports.">Finans360 Pro; varlık kayıtlarınızı düzenlemenize, enflasyon karşısındaki satın alma gücü değişimini hesaplamanıza ve tek tıkla PDF/Excel raporu oluşturmanıza yardımcı olan masaüstü hesaplama yazılımıdır.</p>
+<div class="cta-row"><a class="btn-dl" href="https://github.com" data-tr="⬇️ 15 Gün Ücretsiz İndir (Windows)" data-en="⬇️ Download 15-Day Free Trial (Windows)">⬇️ 15 Gün Ücretsiz İndir (Windows)</a><a class="btn-sec" href="#pricing" data-tr="Lisans Planları" data-en="License Plans">Lisans Planları</a></div>
+<div class="disclaimer" data-tr="⚠️ Önemli Bilgilendirme: Finans360 Pro yalnızca kişisel veri kayıt ve matematiksel hesaplama yazılımıdır. Hiçbir şekilde yatırım danışmanlığı, finansal tavsiye veya alım-satım sinyali sunmaz." data-en="⚠️ Important Notice: Finans360 Pro is strictly a personal record-keeping and mathematical calculation utility. It does not provide investment advice, financial guidance, or buy/sell trading signals.">⚠️ Önemli Bilgilendirme: Finans360 Pro yalnızca kişisel veri kayıt ve matematiksel hesaplama yazılımıdır. Hiçbir şekilde yatırım danışmanlığı, finansal tavsiye veya alım-satım sinyali sunmaz.</div>
 </section>
-
-<section class="sec">
-  <div class="grid">
-    <div class="card">
-      <h3 data-tr="💎 Enflasyon & Reel Getiri Kalkanı" data-en="💎 Inflation & Real Return Shield">💎 Enflasyon & Reel Getiri Kalkanı</h3>
-      <p data-tr="Kağıt üzerindeki nominal kazancı değil, enflasyon düşüldükten sonraki gerçek alım gücünüzü hesaplar." data-en="Measures true purchasing power after inflation rather than nominal paper gains.">Kağıt üzerindeki nominal kazancı değil, enflasyon düşüldükten sonraki gerçek alım gücünüzü hesaplar.</p>
-    </div>
-    <div class="card">
-      <h3 data-tr="🤖 YZ 5 Yıllık Hisse Analizi" data-en="🤖 AI 5-Year Stock Analysis">🤖 YZ 5 Yıllık Hisse Analizi</h3>
-      <p data-tr="BIST ve global borsalardaki hisselerin 5 yıllık geçmiş verisini tarayarak oynaklık ve senaryo öngörüleri üretir." data-en="Scans 5-year historical data for BIST and global stocks to model volatility and scenarios.">BIST ve global borsalardaki hisselerin 5 yıllık geçmiş verisini tarayarak oynaklık ve senaryo öngörüleri üretir.</p>
-    </div>
-    <div class="card">
-      <h3 data-tr="⚡ Finans Robotu & Canlı Piyasalar" data-en="⚡ Finance Bot & Live Markets">⚡ Finans Robotu & Canlı Piyasalar</h3>
-      <p data-tr="Altın, gümüş, dolar, euro, kripto paralar ve global hisseleri tek ekrandan canlı takip edin." data-en="Track and compare gold, silver, USD/EUR, crypto, and global equities in real time.">Altın, gümüş, dolar, euro, kripto paralar ve global hisseleri tek ekrandan canlı takip edin.</p>
-    </div>
-  </div>
+<section id="features" class="grid">
+<div class="card"><h3 data-tr="📊 Kişisel Varlık &amp; Portföy Defteri" data-en="📊 Personal Asset &amp; Portfolio Ledger">📊 Kişisel Varlık &amp; Portföy Defteri</h3>
+<p data-tr="Nakit, döviz, kıymetli maden ve menkul kıymet kayıtlarınızı yerel şifreli veritabanınızda saklayın ve giriş maliyetinizi anlık hesaplayın." data-en="Store cash, currency, precious metal, and equity records in a local encrypted database and compute cost basis.">Nakit, döviz, kıymetli maden ve menkul kıymet kayıtlarınızı yerel şifreli veritabanınızda saklayın ve giriş maliyetinizi anlık hesaplayın.</p></div>
+<div class="card"><h3 data-tr="🛡️ Enflasyon &amp; Reel Getiri Hesaplayıcısı" data-en="🛡️ Inflation &amp; Purchasing Power Calculator">🛡️ Enflasyon &amp; Reel Getiri Hesaplayıcısı</h3>
+<p data-tr="Başlangıç sermayenizi ve güncel bakiyenizi girdiğiniz enflasyon oranıyla kıyaslayarak gerçek satın alma gücü farkını ölçün." data-en="Compare starting principal and current balance against user-entered inflation rates to measure purchasing-power changes.">Başlangıç sermayenizi ve güncel bakiyenizi girdiğiniz enflasyon oranıyla kıyaslayarak gerçek satın alma gücü farkını ölçün.</p></div>
+<div class="card"><h3 data-tr="🧮 Çoklu Varlık &amp; Bütçe Hesap Makinesi" data-en="🧮 Multi-Asset &amp; Budget Calculator">🧮 Çoklu Varlık &amp; Bütçe Hesap Makinesi</h3>
+<p data-tr="Belirlediğiniz bütçeyle kaç birim varlık alınabileceğini veya mevcut miktarların toplam karşılığını çoklu hesaplama sepetinde toplayın." data-en="Calculate unit quantities from a target budget or total value from unit quantities across a multi-item calculation basket.">Belirlediğiniz bütçeyle kaç birim varlık alınabileceğini veya mevcut miktarların toplam karşılığını çoklu hesaplama sepetinde toplayın.</p></div>
+<div class="card"><h3 data-tr="📈 Tarihsel Veri &amp; Bileşik Tasarruf Simülatörü" data-en="📈 Historical Data &amp; Compound Savings Calculator">📈 Tarihsel Veri &amp; Bileşik Tasarruf Simülatörü</h3>
+<p data-tr="Kamuya açık geçmiş fiyat grafiklerini görüntüleyin ve kendi girdiğiniz aylık tasarruf tutarı ile vade süresine göre bileşik büyüme tabloları oluşturun." data-en="View historical public price charts and generate compound savings projection tables from your own deposit and horizon inputs.">Kamuya açık geçmiş fiyat grafiklerini görüntüleyin ve kendi girdiğiniz aylık tasarruf tutarı ile vade süresine göre bileşik büyüme tabloları oluşturun.</p></div>
+<div class="card"><h3 data-tr="🌍 14 Dil &amp; Yerel Biçim Desteği" data-en="🌍 14 Languages &amp; Regional Number Formatting">🌍 14 Dil &amp; Yerel Biçim Desteği</h3>
+<p data-tr="Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Japonca, Çince ve Arapça dahil 14 dilde tam arayüz ve yerel sayı biçimlendirmesi." data-en="Full interface in 14 languages including English, Turkish, German, French, Spanish, Japanese, Chinese, and Arabic.">Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Japonca, Çince ve Arapça dahil 14 dilde tam arayüz ve yerel sayı biçimlendirmesi.</p></div>
+<div class="card"><h3 data-tr="📄 Tek Tıkla PDF &amp; Excel Dışa Aktarım" data-en="📄 One-Click PDF &amp; Excel Reporting">📄 Tek Tıkla PDF &amp; Excel Dışa Aktarım</h3>
+<p data-tr="Kişisel bütçe ve varlık özet tablolarınızı kendi arşiviniz veya muhasebe kayıtlarınız için düzenli PDF ve Excel dosyaları olarak dışa aktarın." data-en="Export personal budget and asset summary tables into clean PDF and Excel files for personal archiving and bookkeeping.">Kişisel bütçe ve varlık özet tablolarınızı kendi arşiviniz veya muhasebe kayıtlarınız için düzenli PDF ve Excel dosyaları olarak dışa aktarın.</p></div>
 </section>
-<!-- ÇİFT DİLLİ GENİŞ PROGRAM EKRAN GÖRÜNTÜLERİ GALERİSİ -->
-<div id="app-gallery" style="max-width: 1140px; margin: 40px auto 50px auto; padding: 0 20px; text-align: center;">
-  <h2 id="gal-title" style="color: #ffffff; font-size: 30px; margin-bottom: 10px;">Program Arayüzünden Kareler</h2>
-  <p id="gal-sub" style="color: #94a3b8; font-size: 16px; margin-bottom: 30px;">Tüm verileriniz kendi bilgisayarınızda işlenir · Tam ekran incelemek için görsellere tıklayın</p>
-  
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px;">
-    
-    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
-      <img id="gal-img1" src="ekran1_tr.png" alt="Global Stock Analysis" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
-      <p id="gal-cap1" style="color: #f8fafc; font-size: 16px; font-weight: 600; margin-top: 14px;">Global Hisse & 5 Yıllık YZ Analizi</p>
-    </div>
-
-    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
-      <img id="gal-img2" src="ekran2_tr.png" alt="AI Finance Robot" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
-      <p id="gal-cap2" style="color: #f8fafc; font-size: 16px; font-weight: 600; margin-top: 14px;">Finans Robotu & Portföy Optimizasyonu</p>
-    </div>
-
-    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
-      <img id="gal-img3" src="ekran3_tr.png" alt="Portfolio Overview" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
-      <p id="gal-cap3" style="color: #f8fafc; font-size: 16px; font-weight: 600; margin-top: 14px;">Özet Analiz & Varlık Dağılımı</p>
-    </div>
-
-    <div style="background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
-      <img id="gal-img4" src="ekran4_tr.png" alt="Inflation Shield" style="width: 100%; border-radius: 8px; display: block; cursor: pointer;" onclick="window.open(this.src)">
-      <p id="gal-cap4" style="color: #f8fafc; font-size: 16px; font-weight: 600; margin-top: 14px;">Enflasyon & Reel Getiri Kalkanı</p>
-    </div>
-
-  </div>
-</div>
-
-<script>
-  setInterval(function() {
-    var isEn = document.body.innerText.includes("TR Türkçe") || document.body.innerText.includes("Free Trial");
-    if (isEn) {
-      document.getElementById("gal-title").innerText = "Inside Finans360 Pro";
-      document.getElementById("gal-sub").innerText = "100% Local Data Privacy · Click any screenshot to enlarge";
-      document.getElementById("gal-img1").src = "ekran1_en.png";
-      document.getElementById("gal-cap1").innerText = "Global Stocks & 5-Year AI Analysis";
-      document.getElementById("gal-img2").src = "ekran2_en.png";
-      document.getElementById("gal-cap2").innerText = "AI Finance Robot & Portfolio Optimization";
-      document.getElementById("gal-img3").src = "ekran3_en.png";
-      document.getElementById("gal-cap3").innerText = "Summary Analytics & Asset Allocation";
-      document.getElementById("gal-img4").src = "ekran4_en.png";
-      document.getElementById("gal-cap4").innerText = "Inflation & Real Return Shield";
-    } else {
-      document.getElementById("gal-title").innerText = "Program Arayüzünden Kareler";
-      document.getElementById("gal-sub").innerText = "Tüm verileriniz kendi bilgisayarınızda işlenir · Tam ekran incelemek için görsellere tıklayın";
-      document.getElementById("gal-img1").src = "ekran1_tr.png";
-      document.getElementById("gal-cap1").innerText = "Global Hisse & 5 Yıllık YZ Analizi";
-      document.getElementById("gal-img2").src = "ekran2_tr.png";
-      document.getElementById("gal-cap2").innerText = "Finans Robotu & Portföy Optimizasyonu";
-      document.getElementById("gal-img3").src = "ekran3_tr.png";
-      document.getElementById("gal-cap3").innerText = "Özet Analiz & Varlık Dağılımı";
-      document.getElementById("gal-img4").src = "ekran4_tr.png";
-      document.getElementById("gal-cap4").innerText = "Enflasyon & Reel Getiri Kalkanı";
-    }
-  }, 500);
-</script>
-
-<section class="sec" id="pricing">
-  <div class="grid">
-    <div class="card">
-      <h3 data-tr="Ücretsiz Deneme (DEMO)" data-en="Free Trial (DEMO)">Ücretsiz Deneme (DEMO)</h3>
-      <div class="price" data-tr="₺0 / 15 Gün" data-en="$0 / 15 Days">₺0 / 15 Gün</div>
-      <ul class="plist">
-        <li data-tr="✓ Özet Analiz, Gelir/Gider & Portföy" data-en="✓ Dashboard, Income/Expense & Portfolio">✓ Özet Analiz, Gelir/Gider & Portföy</li>
-        <li data-tr="✓ Varlık Hesaplayıcı (14 Dil + Canlı Kur)" data-en="✓ Wealth Calculator (14 Languages + FX)">✓ Varlık Hesaplayıcı (14 Dil + Canlı Kur)</li>
-      </ul>
-      <a class="bp" style="display:block;text-align:center;" href="https://github.com/546515/finans360pro-release/releases/download/v2.0.0/Finans360Pro_Setup_v2.0.0.exe" data-tr="Hemen Ücretsiz İndir" data-en="Download Free Now">Hemen Ücretsiz İndir</a>
-    </div>
-
-    <div class="card" style="border:2px solid var(--gold);">
-      <h3 data-tr="👑 30 Günlük PRO (1 Ay)" data-en="👑 30-Day PRO (1 Month)">👑 30 Günlük PRO (1 Ay)</h3>
-      <div class="price" id="p30" data-tr="₺1.350 / ay ($30)" data-en="$30 / month">₺1.350 / ay ($30)</div>
-      <ul class="plist">
-        <li data-tr="✓ Tüm Modüller & Sınırsız YZ Hisse Analizi" data-en="✓ All Modules & Unlimited AI Analysis">✓ Tüm Modüller & Sınırsız YZ Hisse Analizi</li>
-        <li data-tr="✓ Enflasyon Kalkanı + PDF/Excel Raporlama" data-en="✓ Inflation Shield + PDF/Excel Reports">✓ Enflasyon Kalkanı + PDF/Excel Raporlama</li>
-      </ul>
-      <button class="bg" style="display:block;width:100%;text-align:center;" onclick="buyPlan('30')" data-tr="1 Aylık PRO Satın Al ($30)" data-en="Get 1-Month PRO ($30)">1 Aylık PRO Satın Al ($30)</button>
-    </div>
-
-    <div class="card">
-      <h3 style="color:var(--grn);" data-tr="🚀 365 Günlük PRO (1 Yıl)" data-en="🚀 365-Day PRO (1 Year)">🚀 365 Günlük PRO (1 Yıl)</h3>
-      <div class="price" id="p365" data-tr="₺13.350 / yıl ($300)" data-en="$300 / year">₺13.350 / yıl ($300)</div>
-      <ul class="plist">
-        <li data-tr="✓ 365 Gün Kesintisiz Tam PRO Yetki" data-en="✓ 365 Days Full Uninterrupted PRO Access">✓ 365 Gün Kesintisiz Tam PRO Yetki</li>
-        <li data-tr="✓ 3 Aylık ($85) · 6 Aylık ($165) · 2 Yıllık ($590) Seçenekleri" data-en="✓ Also Available: 3-Mo ($85) · 6-Mo ($165) · 2-Yr ($590)">✓ 3 Aylık ($85) · 6 Aylık ($165) · 2 Yıllık ($590) Seçenekleri</li>
-      </ul>
-      <button class="bp" style="display:block;width:100%;text-align:center;" onclick="buyPlan('365')" data-tr="1 Yıllık PRO Satın Al ($300)" data-en="Get 1-Year PRO ($300)">1 Yıllık PRO Satın Al ($300)</button>
-    </div>
-  </div>
-</section>
-<div class="disc" data-tr="⚖️ YASAL UYARI: Finans360 Pro kişisel finans takibi ve matematiksel karar destek yazılımıdır; SPK, SEC veya herhangi bir otorite kapsamında yatırım tavsiyesi niteliği taşımaz." data-en="⚖️ LEGAL DISCLAIMER: Finans360 Pro is a personal finance tracking and mathematical decision-support software; nothing herein constitutes licensed investment advice.">⚖️ YASAL UYARI: Finans360 Pro kişisel finans takibi ve matematiksel karar destek yazılımıdır; SPK, SEC veya herhangi bir otorite kapsamında yatırım tavsiyesi niteliği taşımaz.</div>
-<div id="terms" class="disc"><strong>📜 Terms of Service / Kullanım Koşulları:</strong> Each Finans360 Pro license grants time-limited digital usage rights tied to a single Windows Machine Code. / Finans360 Pro lisansı tek bilgisayar (Makine Kodu) için süreli dijital kullanım hakkı sağlar.</div>
-<div id="privacy" class="disc"><strong>🔒 Privacy Policy / Gizlilik Politikası:</strong> All personal financial records remain locally encrypted on your Windows device and are never sold or shared with third parties. / Finansal verileriniz yalnızca kendi bilgisayarınızda şifreli saklanır; üçüncü taraflarla paylaşılmaz.</div>
-<div id="refund" class="disc"><strong>↩️ Refund Policy / İade Politikası:</strong> Full refunds are available within 14 days of purchase prior to extended license usage by contacting support at uguryildirim546@gmail.com. / Dijital lisans aktivasyonu öncesinde veya satın alımdan itibaren 14 gün içinde uguryildirim546@gmail.com adresinden tam iade talep edilebilir.</div>
-
-<footer>
-  <p style="margin-bottom:8px;">
-    <a href="#pricing" style="color:#f1c40f;">Pricing</a> · 
-    <a href="#terms" style="color:#f1c40f;">Terms of Service</a> · 
-    <a href="#privacy" style="color:#f1c40f;">Privacy Policy</a> · 
-    <a href="#refund" style="color:#f1c40f;">Refund Policy</a>
-  </p>
-  © 2026 Finans360 Pro · Contact: uguryildirim546@gmail.com · All Rights Reserved
-</footer>
-
-<div class="modal-bg" id="buyModal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <h3 id="mTitle" style="color:var(--gold);margin-bottom:10px;font-size:1.25rem;">👑 PRO Lisans Aktivasyonu</h3>
-    <p id="mDesc" style="color:var(--mut);font-size:.94rem;margin-bottom:20px;"></p>
-    <a id="mMailBtn" class="bg" style="display:block;width:100%;text-align:center;margin-bottom:10px;" href="#">📧 E-Posta ile Lisans Talep Et</a>
-    <a class="bp" style="display:block;width:100%;text-align:center;font-size:.9rem;" href="https://github.com/546515/finans360pro-release/releases/download/v2.0.0/Finans360Pro_Setup_v2.0.0.exe" data-tr="⬇️ Önce Ücretsiz Sürümü İndir" data-en="⬇️ Download Free Trial First">⬇️ Önce Ücretsiz Sürümü İndir</a>
-  </div>
-</div>
-
-<script>
-const PRO_30_URL = "";
-const PRO_365_URL = "";
-
-let lang='tr';
-function toggleLang(){
-  lang=(lang==='tr')?'en':'tr';
-  document.getElementById('langBtn').textContent=(lang==='tr')?'🇬🇧 English':'🇹🇷 Türkçe';
-  document.querySelectorAll('[data-tr]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang);});
-}
-
-function buyPlan(plan){
-  if(plan==='30' && PRO_30_URL){ window.open(PRO_30_URL,'_blank'); return; }
-  if(plan==='365' && PRO_365_URL){ window.open(PRO_365_URL,'_blank'); return; }
-
-  const is30 = (plan==='30');
-  const title = lang==='tr'
-    ? (is30 ? '👑 30 Günlük PRO Paket ($30)' : '🚀 365 Günlük PRO Paket ($300)')
-    : (is30 ? '👑 30-Day PRO Plan ($30)' : '🚀 365-Day PRO Plan ($300)');
-  const desc = lang==='tr'
-    ? 'Lisans anahtarınızı tanımlayabilmemiz için programı kurduktan sonra ekranda görünen Makine Kodunuzu (Machine Code) e-posta ile bize iletmeniz yeterlidir.'
-    : 'To activate your license key, please install the app and send us your Windows Machine Code via email.';
-  const btnText = lang==='tr' ? '📧 Sipariş E-Postası Gönder' : '📧 Send License Request Email';
-  const subj = encodeURIComponent(is30 ? 'Finans360 Pro - 30 Gunluk PRO Lisans Talebi ($30)' : 'Finans360 Pro - 365 Gunluk PRO Lisans Talebi ($300)');
-  const body = encodeURIComponent(lang==='tr'
-    ? 'Merhaba,\n\nFinans360 Pro (' + (is30 ? '1 Aylık - $30' : '1 Yıllık - $300') + ') paketi satın almak istiyorum.\n\nWindows Makine Kodum: [Programdaki Makine Kodunu Buraya Yapıştırın]\n\nTeşekkürler.'
-    : 'Hello,\n\nI would like to purchase Finans360 Pro (' + (is30 ? '1 Month - $30' : '1 Year - $300') + ').\n\nMy Windows Machine Code: [Paste Your Machine Code Here]\n\nThank you.');
-
-  document.getElementById('mTitle').textContent = title;
-  document.getElementById('mDesc').textContent = desc;
-  const mailBtn = document.getElementById('mMailBtn');
-  mailBtn.textContent = btnText;
-  mailBtn.href = 'mailto:uguryildirim546@://gmail.com' + subj + '&body=' + body;
-  document.getElementById('buyModal').style.display = 'flex';
-}
-
-function closeModal(){
-  document.getElementById('buyModal').style.display = 'none';
-}
-
-fetch('https://er-api.com')
-  .then(r=>r.json())
-  .then(d=>{
-    const k=d&&d.rates&&d.rates.TRY;
-    if(!k)return;
-    const t30=Math.round((30*k)/50)*50,t365=Math.round((300*k)/50)*50;
-    document.getElementById('p30').setAttribute('data-tr','₺'+t30.toLocaleString('tr-TR')+' / ay ($30)');
-    document.getElementById('p365').setAttribute('data-tr','₺'+t365.toLocaleString('tr-TR')+' / yıl ($300)');
-    if(lang==='tr'){
-      document.getElementById('p30').textContent=document.getElementById('p30').getAttribute('data-tr');
-      document.getElementById('p365').textContent=document.getElementById('p365').getAttribute('data-tr');
-    }
-  }).catch(()=>{});
-</script>
-</body>
-</html>
+<section id="pricing" class="grid">
+<div class="card"><h3 data-tr="Ücretsiz Deneme (DEMO)" data-en="Free Trial (DEMO)">Ücretsiz Deneme (DEMO)</h3>
+<div class="price">$0 / 15 Days</div>
+<ul class="feat"><li>✓ 15-day access to core desktop tools</li><li>✓ Inflation &amp; budget calculators</li><li>✓ No credit card required</li></ul>
+<a class="btn-dl" style="display:block;text-align:center;" href="https://github.com" data-tr="Ücretsiz İndir" data-en="Download Free">Ücretsiz İndir</a></div>
+<div class="card" style="border-color:var(--blue);"><h3 data-tr="30 Günlük Pro Lisans" data-en="30-Day Pro License">30 Günlük Pro Lisans</h3>
+<div class="price" data-tr="₺1.350 ($30)" data-en="$30 USD">₺1.350 ($30)</div>
+<ul class="feat"><li>✓ All modules, 14 languages &amp; unlimited records</li><li>✓ Unlimited PDF &amp; Excel exports</li><li>✓ One-time payment (no auto-renewal)</li></ul>
+<a class="btn-sec" id="buy-monthly" style="display:block;text-align:center;background:var(--blue);border:none;" href="/pricing" data-tr="30 Günlük Lisans Al" data-en="Get 30-Day License">30 Günlük Lisans Al</a></div>
+<div class="card" style="border-color:var(--gold);"><h3 data-tr="365 Günlük Pro Lisans" data-en="365-Day Pro License">365 Günlük Pro Lisans</h3>
+<div class="price" data-tr="₺13.350 ($300)" data-en="$300 USD">₺13.350 ($300)</div>
+<ul class="feat"><li>✓ Full 12-month access (2 months free value)</li><li>✓ All v2.x software updates included</li><li>✓ Priority email technical support</li></ul>
+<a class="btn-sec" id="buy-yearly" style="display:block;text-align:center;background:var(--gold);color:#111;border:none;" href="/pricing" data-tr="365 Günlük Lisans Al" data-en="Get 365-Day License">365 Günlük Lisans Al</a></div>
+</section></main>
+<footer><div class="wrap"><p style="margin-bottom:8px;">© 2026 Finans360 Pro — Personal Finance &amp; Calculation Software Utility. Not an investment advisor.</p>
+<div><a href="/pricing">Pricing</a><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/refund">Refund Policy</a></div></div></footer>
+<script>let curLang='tr';function toggleLang(){curLang=curLang==='tr'?'en':'tr';document.documentElement.lang=curLang;document.getElementById('langBtn').textContent=curLang==='tr'?'🌐 English':'🌐 Türkçe';document.querySelectorAll('[data-'+curLang+']').forEach(el=>{el.innerHTML=el.getAttribute('data-'+curLang);});}</script>
+</body></html>
