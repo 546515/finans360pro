@@ -1,1 +1,30 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing & License Plans - Finans360 Pro</title><style>body{background:#0b111e;color:#f1f5f9;font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.7}a{color:#60a5fa}.box{background:#131c2e;border:1px solid #23314d;padding:24px;border-radius:12px;margin:20px 0}</style></head><body><a href="index.html">← Back to Home</a><div class="box"><h1>Pricing & License Plans</h1><p>15-Day Free Trial ($0) | 30-Day Pro License ($30 USD / 1,350 TRY) | 365-Day Pro License ($300 USD / 13,350 TRY). One-time fixed-term license keys with no auto-renewal. Strictly a personal finance calculation & tracking utility; provides no financial advice.</p></div><p><a href="pricing.html">Pricing</a> | <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a> | <a href="refund.html">Refund</a></p></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing - Finans360 Pro</title>
+<style>body{background:#0b111e;color:#f1f5f9;font-family:system-ui,sans-serif;max-width:920px;margin:40px auto;padding:0 20px;line-height:1.6}a{color:#60a5fa}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:24px 0}.card{background:#131c2e;border:1px solid #23314d;padding:22px;border-radius:12px}.btn{display:block;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none;color:#fff;background:#3b82f6;margin-top:14px}</style>
+</head><body><a href="index.html">← Back to Home</a><h1 style="margin-top:12px">Finans360 Pro License Plans</h1>
+<div class="grid">
+<div class="card"><h2>30-Day Pro License</h2><p style="font-size:1.8rem;font-weight:800">$30 USD</p><p>Full access to all desktop tools, 14 languages, and PDF/Excel exports for 30 days. One-time payment.</p><a class="btn" id="buy-monthly" href="#">Buy 30-Day License ($30)</a></div>
+<div class="card" style="border-color:#f59e0b"><h2>365-Day Pro License</h2><p style="font-size:1.8rem;font-weight:800">$300 USD</p><p>Full 12-month access (2 months free value) plus all v2.x updates. One-time payment.</p><a class="btn" id="buy-yearly" style="background:#f59e0b;color:#111" href="#">Buy 365-Day License ($300)</a></div>
+</div><script src="https://paddle.com"></script>
+<script>
+Paddle.Initialize({
+  token: "live_0bc6ca9c48f6b9c6fae2528c481",
+  eventCallback: function(ev) {
+    if (ev && ev.name === "checkout.completed") {
+      alert("Ödemeniz başarıyla alındı! Finans360 Pro içindeki Lisans penceresinden Makine Kodunuzu paylaşarak veya e-postanızdaki sipariş numarasıyla lisans anahtarınızı hemen aktif edebilirsiniz.");
+    }
+  }
+});
+function acPaddle(priceId) {
+  Paddle.Checkout.open({
+    items: [{ priceId: priceId, quantity: 1 }],
+    settings: { displayMode: "overlay", theme: "dark", locale: (document.documentElement.lang === "tr" ? "tr" : "en") }
+  });
+}
+document.addEventListener("DOMContentLoaded", function() {
+  var b30 = document.getElementById("buy-monthly");
+  var b365 = document.getElementById("buy-yearly");
+  if (b30) { b30.href = "#"; b30.onclick = function(e) { e.preventDefault(); acPaddle("pri_01m8pathekm2k6my2zy15bdtkz"); }; }
+  if (b365) { b365.href = "#"; b365.onclick = function(e) { e.preventDefault(); acPaddle("pri_01m8v4ankcnn3cebff33te8hjc"); }; }
+});
+</script></body></html>

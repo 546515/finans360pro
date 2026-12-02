@@ -67,4 +67,27 @@ footer a{color:var(--muted);margin:0 8px;text-decoration:none}
 <footer><div class="wrap"><p style="margin-bottom:8px;">© 2026 Finans360 Pro — Personal Finance &amp; Calculation Software Utility. Not an investment advisor.</p>
 <div><a href="/pricing">Pricing</a><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/refund">Refund Policy</a></div></div></footer>
 <script>let curLang='tr';function toggleLang(){curLang=curLang==='tr'?'en':'tr';document.documentElement.lang=curLang;document.getElementById('langBtn').textContent=curLang==='tr'?'🌐 English':'🌐 Türkçe';document.querySelectorAll('[data-'+curLang+']').forEach(el=>{el.innerHTML=el.getAttribute('data-'+curLang);});}</script>
+<script src="https://paddle.com"></script>
+<script>
+Paddle.Initialize({
+  token: "live_0bc6ca9c48f6b9c6fae2528c481",
+  eventCallback: function(ev) {
+    if (ev && ev.name === "checkout.completed") {
+      alert("Ödemeniz başarıyla alındı! Finans360 Pro içindeki Lisans penceresinden Makine Kodunuzu paylaşarak veya e-postanızdaki sipariş numarasıyla lisans anahtarınızı hemen aktif edebilirsiniz.");
+    }
+  }
+});
+function acPaddle(priceId) {
+  Paddle.Checkout.open({
+    items: [{ priceId: priceId, quantity: 1 }],
+    settings: { displayMode: "overlay", theme: "dark", locale: (document.documentElement.lang === "tr" ? "tr" : "en") }
+  });
+}
+document.addEventListener("DOMContentLoaded", function() {
+  var b30 = document.getElementById("buy-monthly");
+  var b365 = document.getElementById("buy-yearly");
+  if (b30) { b30.href = "#"; b30.onclick = function(e) { e.preventDefault(); acPaddle("pri_01m8pathekm2k6my2zy15bdtkz"); }; }
+  if (b365) { b365.href = "#"; b365.onclick = function(e) { e.preventDefault(); acPaddle("pri_01m8v4ankcnn3cebff33te8hjc"); }; }
+});
+</script>
 </body></html>
