@@ -28,7 +28,7 @@ footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--muted)
 footer a{color:var(--muted);margin:0 8px;text-decoration:none}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="/">Finans<span>360</span> Pro</a>
-<div class="nav-links"><a href="#features">Features</a><a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a>
+<div class="nav-links"><a href="#features">Features</a><a href="pricing.html">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund</a>
 <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button></div></div></header>
 <main class="wrap"><section class="hero">
 <h1 data-tr="Portföy Kayıtlarınızı, Enflasyon Hesaplamalarınızı ve Bütçe Raporlarınızı Tek Ekranda Yönetin" data-en="Track Your Personal Portfolio Records, Inflation Math, and Budget Reports in One Desktop Utility">Portföy Kayıtlarınızı, Enflasyon Hesaplamalarınızı ve Bütçe Raporlarınızı Tek Ekranda Yönetin</h1>
@@ -65,9 +65,9 @@ footer a{color:var(--muted);margin:0 8px;text-decoration:none}
 <a class="btn-sec" id="buy-yearly" style="display:block;text-align:center;background:var(--gold);color:#111;border:none;" href="javascript:void(0)" onclick="acPaddle('pri_01m8v4ankcnn3cebff33te8hjc')" data-tr="365 Günlük Lisans Al" data-en="Get 365-Day License">365 Günlük Lisans Al</a></div>
 </section></main>
 <footer><div class="wrap"><p style="margin-bottom:8px;">© 2026 Finans360 Pro — Personal Finance &amp; Calculation Software Utility. Not an investment advisor.</p>
-<div><a href="/pricing">Pricing</a><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/refund">Refund Policy</a></div></div></footer>
+<div><a href="pricing.html">Pricing</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a></div></div></footer>
 <script>let curLang='tr';function toggleLang(){curLang=curLang==='tr'?'en':'tr';document.documentElement.lang=curLang;document.getElementById('langBtn').textContent=curLang==='tr'?'🌐 English':'🌐 Türkçe';document.querySelectorAll('[data-'+curLang+']').forEach(el=>{el.innerHTML=el.getAttribute('data-'+curLang);});}</script>
-<script src="https://paddle.com"></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
 Paddle.Initialize({
   token: "live_0bc6ca9c48f6b9c6fae2528c481",
